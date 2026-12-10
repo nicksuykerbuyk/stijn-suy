@@ -1,0 +1,27 @@
+---
+/** Enkel gebruikt als het formulier zonder JavaScript verzonden wordt. */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../site.config';
+---
+
+<BaseLayout title="Bedankt" noindex>
+  <section class="section">
+    <div class="container container--narrow stack" style="text-align: center">
+      <div data-status="ok" class="stack">
+        <h1>Bedankt voor je bericht</h1>
+        <p>We nemen zo snel mogelijk contact met je op.</p>
+      </div>
+      <div data-status="fout" class="stack" hidden>
+        <h1>Er ging iets mis</h1>
+        <p>Je bericht kon niet verzonden worden. Mail ons rechtstreeks via <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
+      </div>
+      <p><a class="btn btn--primary" href="/">Terug naar de homepage</a></p>
+    </div>
+  </section>
+  <script is:inline>
+    if (new URLSearchParams(location.search).get('status') === 'fout') {
+      document.querySelector('[data-status="ok"]').hidden = true;
+      document.querySelector('[data-status="fout"]').hidden = false;
+    }
+  </script>
+</BaseLayout>

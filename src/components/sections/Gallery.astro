@@ -1,0 +1,132 @@
+---
+/**
+ * Fotogalerij met een eenvoudige vergroting (dialog). Zonder JavaScript opent de foto gewoon apart.
+ */
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+}
+
+const { images } = Astro.props;
+const large = await Promise.all(images.map((i) => getImage({ src: i.src, width: 1200, format: 'webp' })));
+---
+
+<ul class="gallery">
+  {images.map((img, i) => (
+    <li>
+      <a href={large[i].src} data-gallery-item data-alt={img.alt}>
+        <Picture src={img.src} alt={img.alt} widths={[300, 480, 640]} sizes="(max-width: 600px) 50vw, 280px" formats={['avif', 'webp']} />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<dialog class="gallery__dialog" aria-label="Foto vergroot">
+  <figure class="gallery__figure">
+    <img alt="" />
+    <figcaption class="gallery__count" aria-live="polite"></figcaption>
+  </figure>
+  <button type="button" class="gallery__btn gallery__close" aria-label="Sluiten">×</button>
+  <button type="button" class="gallery__btn gallery__nav gallery__prev" aria-label="Vorige foto">‹</button>
+  <button type="button" class="gallery__btn gallery__nav gallery__next" aria-label="Volgende foto">›</button>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('.gallery__dialog');
+  const big = dialog?.querySelector('img');
+  const count = dialog?.querySelector<HTMLElement>('.gallery__count');
+  const items = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-gallery-item]'));
+  let current = 0;
+
+  const show = (i: number) => {
+    if (!big || !count) return;
+    current = (i + items.length) % items.length;
+    big.src = items[current].href;
+    big.alt = items[current].dataset.alt ?? '';
+    count.textContent = `${current + 1} / ${items.length}`;
+    preloadNeighbours();
+  };
+
+  // Vorige en volgende foto alvast laden, zodat bladeren meteen gaat
+  const preloaded = new Set<string>();
+  const preloadNeighbours = () => {
+    [current - 1, current + 1].forEach((i) => {
+      const href = items[(i + items.length) % items.length]?.href;
+      if (href && !preloaded.has(href)) {
+        preloaded.add(href);
+        new Image().src = href;
+      }
+    });
+  };
+
+  items.forEach((a, i) =>
+    a.addEventListener('click', (e) => {
+      if (!dialog) return;
+      e.preventDefault();
+      show(i);
+      dialog.showModal();
+    }),
+  );
+
+  dialog?.querySelector('.gallery__close')?.addEventListener('click', () => dialog.close());
+  dialog?.querySelector('.gallery__prev')?.addEventListener('click', () => show(current - 1));
+  dialog?.querySelector('.gallery__next')?.addEventListener('click', () => show(current + 1));
+  // Klik naast de foto (op de donkere achtergrond) sluit de lightbox
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog || (e.target as Element).classList.contains('gallery__figure')) dialog.close();
+  });
+  dialog?.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  // Vegen op gsm
+  let startX = 0;
+  dialog?.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  dialog?.addEventListener('touchend', (e) => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+  });
+</script>
+
+<style>
+  .gallery { list-style: none; padding: 0; display: grid; gap: var(--space-s); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 760px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .gallery a { display: block; aspect-ratio: 5 / 4; border-radius: var(--radius-m); overflow: hidden; }
+  .gallery picture { display: block; height: 100%; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s, opacity 0.2s; }
+  .gallery a:hover img { transform: scale(1.03); }
+
+  /* Lightbox: schermvullend, foto in het midden */
+  .gallery__dialog {
+    margin: 0; padding: 0; border: 0; background: rgb(20 18 16 / 0.92);
+    position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+  }
+  .gallery__dialog[open] { display: grid; place-items: center; animation: gallery-fade 0.2s ease-out; }
+  .gallery__dialog::backdrop { background: transparent; }
+  .gallery__figure {
+    width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: var(--space-xs); padding: var(--space-l) var(--space-xl);
+  }
+  .gallery__dialog img {
+    max-width: 100%; max-height: calc(100dvh - 6rem); width: auto; height: auto;
+    object-fit: contain; border-radius: var(--radius-m);
+  }
+  .gallery__count { color: var(--color-primary-contrast); font-size: var(--text-s); opacity: 0.8; }
+  .gallery__btn {
+    position: absolute; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%;
+    border: 0; background: var(--color-bg); color: var(--color-text); font-size: 1.75rem; line-height: 1; cursor: pointer;
+    transition: background-color 0.2s;
+  }
+  .gallery__btn:hover, .gallery__btn:focus-visible { background: var(--color-accent); color: var(--color-accent-contrast); }
+  .gallery__close { top: var(--space-s); right: var(--space-s); }
+  .gallery__nav { top: 50%; transform: translateY(-50%); }
+  .gallery__prev { left: var(--space-s); }
+  .gallery__next { right: var(--space-s); }
+  @media (max-width: 600px) {
+    .gallery__figure { padding: var(--space-xl) var(--space-xs); }
+    .gallery__nav { top: auto; bottom: var(--space-s); transform: none; }
+  }
+  @keyframes gallery-fade { from { opacity: 0; } to { opacity: 1; } }
+</style>

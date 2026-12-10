@@ -1,0 +1,44 @@
+---
+/**
+ * Contactsectie: gegevens links, formulier rechts.
+ * Gebruik: <ContactBlock title="..." intro="..." />
+ * Krijgt standaard id="contact", zodat menulinks naar /#contact werken.
+ */
+import ContactForm from '../ContactForm.astro';
+import { site } from '../../site.config';
+
+interface Props {
+  id?: string;
+  title?: string;
+  intro?: string;
+  variant?: 'plain' | 'alt';
+}
+
+const { id = 'contact', title = 'Contact', intro, variant = 'alt' } = Astro.props;
+const { contact } = site;
+---
+
+<section id={id} class:list={['section', variant === 'alt' && 'section--alt']}>
+  <div class="container contact-block">
+    <div class="stack">
+      <h2>{title}</h2>
+      {intro && <p>{intro}</p>}
+      <ul class="contact-block__details">
+        {contact.phone && <li><strong>Telefoon</strong><a href={`tel:${contact.phone.replace(/[^+\d]/g, '')}`}>{contact.phone}</a></li>}
+        {contact.email && <li><strong>E-mail</strong><a href={`mailto:${contact.email}`}>{contact.email}</a></li>}
+        {contact.address.street && (
+          <li><strong>Adres</strong><span>{contact.address.street}, {contact.address.postalCode} {contact.address.city}</span></li>
+        )}
+      </ul>
+      <slot />
+    </div>
+    <ContactForm />
+  </div>
+</section>
+
+<style>
+  .contact-block { display: grid; gap: var(--space-xl); grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); align-items: start; }
+  .contact-block__details { list-style: none; padding: 0; display: grid; gap: var(--space-s); }
+  .contact-block__details li { display: grid; }
+  .contact-block__details strong { font-size: var(--text-s); text-transform: uppercase; letter-spacing: 0.06em; color: var(--color-text-muted); }
+</style>

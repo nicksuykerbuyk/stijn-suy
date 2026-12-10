@@ -1,0 +1,89 @@
+---
+import { site } from '../site.config';
+
+const current = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo" aria-label={`${site.name} – naar de homepage`}>
+      <!-- Vervang door het logo van de klant: <img src="/logo.svg" alt="" width="160" height="40" /> -->
+      <span>{site.name}</span>
+    </a>
+
+    <button class="site-header__toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="site-header__burger" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdmenu">
+      <ul>
+        {site.nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+      {site.headerCta && <a class="btn btn--primary" href={site.headerCta.href}>{site.headerCta.label}</a>}
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.site-header__toggle');
+  const nav = document.getElementById('site-nav');
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!open));
+    nav?.classList.toggle('is-open', !open);
+  });
+  nav?.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      toggle?.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('is-open');
+    }),
+  );
+</script>
+
+<style>
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .site-header__inner {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--space-m);
+    min-height: var(--header-height);
+  }
+  .site-header__logo { font-weight: 700; font-size: var(--text-l); text-decoration: none; color: var(--color-text); }
+  .site-nav { display: flex; align-items: center; gap: var(--space-m); }
+  .site-nav ul { display: flex; gap: var(--space-m); list-style: none; padding: 0; }
+  .site-nav ul a { color: var(--color-text); text-decoration: none; font-weight: 500; }
+  .site-nav ul a:hover, .site-nav ul a[aria-current='page'] { color: var(--color-accent); }
+
+  .site-header__toggle { display: none; background: none; border: 0; padding: 0.75rem; cursor: pointer; }
+  .site-header__burger, .site-header__burger::before, .site-header__burger::after {
+    display: block; width: 24px; height: 2px; background: currentColor; position: relative; transition: transform 0.2s;
+  }
+  .site-header__burger::before, .site-header__burger::after { content: ''; position: absolute; }
+  .site-header__burger::before { top: -7px; }
+  .site-header__burger::after { top: 7px; }
+  [aria-expanded='true'] .site-header__burger { background: transparent; }
+  [aria-expanded='true'] .site-header__burger::before { transform: translateY(7px) rotate(45deg); }
+  [aria-expanded='true'] .site-header__burger::after { transform: translateY(-7px) rotate(-45deg); }
+
+  @media (max-width: 860px) {
+    .site-header__toggle { display: block; }
+    .site-nav {
+      display: none;
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: stretch;
+      padding: var(--space-m) var(--gutter) var(--space-l);
+      background: var(--color-bg);
+      border-bottom: 1px solid var(--color-border);
+      box-shadow: var(--shadow-m);
+    }
+    .site-nav.is-open { display: flex; }
+    .site-nav ul { flex-direction: column; gap: var(--space-s); }
+  }
+</style>

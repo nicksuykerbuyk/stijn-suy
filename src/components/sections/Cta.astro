@@ -1,0 +1,33 @@
+---
+/**
+ * Call-to-action-sectie.
+ * Gebruik: <Cta title="..." text="..." button={{ label: '...', href: '...' }} />
+ */
+interface Props {
+  title: string;
+  text?: string;
+  button: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  variant?: 'primary' | 'alt' | 'plain';
+}
+
+const { title, text, button, secondary, variant = 'primary' } = Astro.props;
+const sectionClass = variant === 'plain' ? 'section' : `section section--${variant}`;
+---
+
+<section class:list={[sectionClass, 'cta']}>
+  <div class="container container--narrow cta__inner stack">
+    <h2>{title}</h2>
+    {text && <p class="cta__text">{text}</p>}
+    <div class="cta__actions">
+      <a class="btn btn--primary" href={button.href}>{button.label}</a>
+      {secondary && <a class="btn btn--outline" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta__inner { text-align: center; }
+  .cta__text { font-size: var(--text-l); opacity: 0.9; }
+  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-s); margin-top: var(--space-l); }
+</style>

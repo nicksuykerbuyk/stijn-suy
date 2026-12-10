@@ -1,0 +1,6 @@
+# Kopieer naar .dev.vars voor lokaal testen (wordt niet gecommit).
+# Dit is de testsleutel van Cloudflare Turnstile (slaagt altijd).
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA
+# Eén van beide, afhankelijk van site.form.provider:
+SMTP_PASSWORD=
+BREVO_API_KEY=

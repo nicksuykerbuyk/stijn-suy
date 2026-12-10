@@ -1,0 +1,28 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	// Per klant: naam van de Worker (bv. "gotink-schilderwerken")
+	"name": "billie-astro-starter",
+	"compatibility_date": "2026-11-23",
+	"compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat"],
+	"main": "@astrojs/cloudflare/entrypoints/server",
+	"assets": {
+		"directory": "./dist",
+		"binding": "ASSETS"
+	},
+	"observability": {
+		"enabled": true
+	},
+	// Verzendlimiet contactformulier: max. 3 berichten per minuut per IP-adres.
+	// namespace_id is een vrij te kiezen getal, uniek binnen het Cloudflare-account (bv. 1000 + volgnummer klant).
+	"ratelimits": [
+		{ "name": "CONTACT_LIMITER", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+	]
+	// Per klant, eens de site live mag:
+	// "routes": [
+	//   { "pattern": "klant.be", "custom_domain": true },
+	//   { "pattern": "www.klant.be", "custom_domain": true }
+	// ]
+	//
+	// Geheimen NIET hier, maar als Secret in Cloudflare:
+	//   TURNSTILE_SECRET_KEY + SMTP_PASSWORD (smtp) of BREVO_API_KEY (brevo)
+}

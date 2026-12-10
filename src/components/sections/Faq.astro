@@ -1,0 +1,55 @@
+---
+/**
+ * Veelgestelde vragen, met FAQPage structured data voor Google.
+ * Gebruik: <Faq items={[{ question: '...', answer: '...' }]} />
+ * Het antwoord mag eenvoudige HTML bevatten (links, vet).
+ */
+interface Props {
+  title?: string;
+  intro?: string;
+  items: { question: string; answer: string }[];
+  variant?: 'plain' | 'alt';
+}
+
+const { title = 'Veelgestelde vragen', intro, items, variant = 'plain' } = Astro.props;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer.replace(/<[^>]+>/g, '') },
+  })),
+};
+---
+
+<section class:list={['section', variant === 'alt' && 'section--alt']}>
+  <div class="container container--narrow stack">
+    <h2>{title}</h2>
+    {intro && <p>{intro}</p>}
+    <div class="faq">
+      {items.map((item) => (
+        <details class="faq__item">
+          <summary>{item.question}</summary>
+          <div class="faq__answer prose" set:html={item.answer} />
+        </details>
+      ))}
+    </div>
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+</section>
+
+<style>
+  .faq { border-top: 1px solid var(--color-border); }
+  .faq__item { border-bottom: 1px solid var(--color-border); }
+  .faq__item summary {
+    display: flex; justify-content: space-between; align-items: center; gap: var(--space-s);
+    padding-block: var(--space-m);
+    font-weight: 600; cursor: pointer; list-style: none;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary::after { content: '+'; font-size: 1.5em; line-height: 1; color: var(--color-accent); transition: transform 0.2s; }
+  .faq__item[open] summary::after { transform: rotate(45deg); }
+  .faq__answer { padding-bottom: var(--space-m); color: var(--color-text-muted); }
+</style>

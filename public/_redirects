@@ -1,0 +1,5 @@
+# Doorverwijzingen (301) van oude URL's naar nieuwe, vooral bij een overzet van WordPress.
+# Eén regel per URL: /oude-url /nieuwe-url 301
+# Voorbeelden:
+# /diensten/schilderwerken-binnen/ /schilderwerken/ 301
+# /contact-2/ /#contact 301
