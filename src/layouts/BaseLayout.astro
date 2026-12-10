@@ -14,9 +14,11 @@ interface Props {
   image?: string;
   noindex?: boolean;
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  /** Header transparant over de foto bovenaan (homepage) */
+  headerOverlay?: boolean;
 }
 
-const props = Astro.props;
+const { headerOverlay = false, ...props } = Astro.props;
 ---
 
 <!doctype html>
@@ -28,13 +30,13 @@ const props = Astro.props;
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <Font cssVariable="--font-brand-body" preload />
-    <!-- Extra lettertype? <Font cssVariable="--font-brand-heading" preload /> -->
+    <Font cssVariable="--font-brand-heading" preload />
     <Seo {...props} />
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">Naar de inhoud</a>
-    <Header />
+    <Header overlay={headerOverlay} />
     <main id="main">
       <slot />
     </main>

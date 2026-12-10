@@ -9,13 +9,15 @@ interface Props {
   /** Onderwerp dat in de mail komt, handig als er meerdere formulieren zijn */
   subject?: string;
   showPhone?: boolean;
+  /** Zichtbaar veld 'Onderwerp' (komt in het onderwerp van de mail) */
+  askSubject?: boolean;
 }
 
-const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.props;
+const { subject = 'Nieuwe aanvraag via de website', showPhone = true, askSubject = false } = Astro.props;
 ---
 
 <form class="contact-form" method="post" action="/api/contact" novalidate>
-  <input type="hidden" name="subject" value={subject} />
+  {!askSubject && <input type="hidden" name="subject" value={subject} />}
   <input type="hidden" name="page" value={Astro.url.pathname} />
 
   <!-- Honeypot: onzichtbaar voor mensen, bots vullen het in -->
@@ -41,19 +43,26 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
     </label>
   )}
 
+  {askSubject && (
+    <label>
+      <span>Onderwerp</span>
+      <input type="text" name="subject" maxlength="150" />
+    </label>
+  )}
+
   <label>
-    <span>Bericht *</span>
+    <span>Uw bericht *</span>
     <textarea name="message" rows="6" required maxlength="5000"></textarea>
   </label>
 
   <label class="contact-form__check">
     <input type="checkbox" name="privacy" value="ja" required />
-    <span>Ik ga akkoord met de verwerking van mijn gegevens volgens de <a href="/privacy" target="_blank">privacyverklaring</a>. *</span>
+    <span>Ik ga akkoord met het <a href="/privacy" target="_blank">privacybeleid</a>. *</span>
   </label>
 
   <div class="cf-turnstile" data-sitekey={site.form.turnstileSiteKey} data-language="nl"></div>
 
-  <button type="submit" class="btn btn--primary">Verstuur</button>
+  <button type="submit" class="btn btn--primary">Verzenden</button>
   <p class="contact-form__status" role="status" aria-live="polite"></p>
 </form>
 
@@ -91,7 +100,7 @@ const { subject = 'Nieuwe aanvraag via de website', showPhone = true } = Astro.p
           page_path: location.pathname,
         });
         form.reset();
-        status.textContent = 'Bedankt! We nemen zo snel mogelijk contact met je op.';
+        status.textContent = 'Bedankt voor uw bericht! Wij beantwoorden u zo snel mogelijk.';
         status.classList.add('is-success');
       } catch (err) {
         status.textContent = (err as Error).message + ' Probeer het opnieuw of mail ons rechtstreeks.';

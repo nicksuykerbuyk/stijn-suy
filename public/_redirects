@@ -3,3 +3,11 @@
 # Voorbeelden:
 # /diensten/schilderwerken-binnen/ /schilderwerken/ 301
 # /contact-2/ /#contact 301
+
+# Oude WordPress-adressen van stijnsuy.be
+/home/ / 301
+/cookiebeleid-eu/ /privacy/ 301
+/cookiebeleid-eu /privacy/ 301
+/wp-content/uploads/2022/06/Privacybeleid-Privacy-Policy.pdf /privacy/ 301
+/wp-content/uploads/2022/06/Cookiebeleid-Cookie-Policy.pdf /privacy/ 301
+/feed/ / 301

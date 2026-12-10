@@ -4,19 +4,20 @@
  */
 export const site = {
   /** Volledige URL zonder slash op het einde (nodig voor sitemap en canonical links) */
-  url: 'https://example.be',
+  url: 'https://stijnsuy.be',
   /** workers.dev-adres van de Worker; de automatische klikronde test hier zolang de site niet live is */
-  previewUrl: '',
-  name: 'Bedrijfsnaam',
+  previewUrl: 'https://stijn-suy.nick-c6f.workers.dev',
+  name: 'Stijn Suy Faunabeheer',
   /** Standaard SEO-omschrijving, per pagina te overschrijven */
-  description: 'Korte omschrijving van het bedrijf (± 150 tekens).',
+  description:
+    'Last van konijnen, ganzen, duiven of meeuwen? Stijn Suy Faunabeheer dijkt overlast in met roofvogels, fretten en preventie. In Vlaanderen en Nederland.',
   locale: 'nl-BE',
   /** Standaard deelafbeelding (1200×630) in /public */
   ogImage: '/og-image.jpg',
 
   contact: {
-    email: 'info@example.be',
-    phone: '',
+    email: 'info@stijnsuy.be',
+    phone: '+32 498 06 36 28',
     /** Laat leeg wat niet van toepassing is */
     address: {
       street: '',
@@ -30,11 +31,19 @@ export const site = {
   /** Hoofdmenu. Volgorde = volgorde in de header. */
   nav: [
     { label: 'Home', href: '/' },
+    { label: 'Onze services', href: '/#onze-services' },
+    { label: 'Werkwijze', href: '/#werkwijze' },
+    { label: 'Impressie', href: '/#impressie' },
+    { label: 'FAQ', href: '/#faq' },
     { label: 'Contact', href: '/#contact' },
   ],
 
+  /** Beschikbaarheid en werkgebied, zoals op de oude site */
+  availability: { short: '24/7', long: 'Steeds op aanvraag. Wij werken 24/7 wanneer nodig' },
+  regions: 'Vlaanderen & Nederland',
+
   /** Knop rechts in de header (optioneel, zet op null om te verbergen) */
-  headerCta: { label: 'Contacteer ons', href: '/#contact' } as { label: string; href: string } | null,
+  headerCta: null as { label: string; href: string } | null,
 
   socials: {
     facebook: '',
@@ -45,7 +54,7 @@ export const site = {
   /** Contactformulier */
   form: {
     /** Waar de aanvragen naartoe gaan */
-    to: 'info@example.be',
+    to: 'info@stijnsuy.be',
     /**
      * Hoe de mail verstuurd wordt:
      * - 'smtp':  via de eigen mailbox van de klant (bv. MXroute). Wachtwoord = Secret SMTP_PASSWORD.
@@ -56,13 +65,13 @@ export const site = {
      * Afzender. Bij smtp: het adres van de mailbox zelf (anders faalt SPF/DKIM).
      * Bij brevo: een geverifieerde afzender in Brevo.
      */
-    from: { email: 'website@example.be', name: 'Website' },
+    from: { email: 'info@stijnsuy.be', name: 'Website Stijn Suy' },
     smtp: {
       /** Bij MXroute: de servernaam uit het MXroute-panel (bv. xxx.mxrouting.net) */
-      host: 'mail.example.be',
+      host: 'everest.mxrouting.net',
       /** 465 = TLS (aanbevolen), 587 = STARTTLS */
       port: 465,
-      username: 'website@example.be',
+      username: 'info@stijnsuy.be',
       /** Naam van de mailprovider voor de privacyverklaring (bv. 'MXroute') */
       providerName: 'MXroute',
     },
@@ -87,7 +96,7 @@ export const site = {
    */
   privacy: {
     /** Datum van de laatste wijziging (JJJJ-MM-DD) */
-    updated: '2026-12-03',
+    updated: '2026-12-10',
     /** Hoe lang berichten via het formulier bewaard worden. Afstemmen met de klant. */
     retention: 'zolang nodig is om je vraag te behandelen en eventuele opvolging te verzorgen',
     /** Extra diensten die persoonsgegevens verwerken (bv. een boekingstool, ingesloten YouTube-video's) */

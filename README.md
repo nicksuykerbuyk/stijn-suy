@@ -1,4 +1,16 @@
-# Billie Branding – Astro starter
+# Stijn Suy Faunabeheer – stijnsuy.be
+
+Statische nabouw van de oude WordPress-site (Themify Ultra): één pagina met dezelfde secties, teksten en foto's.
+
+- **Homepage:** `src/pages/index.astro` (hero, onze services, diersoorten, werkwijze, ons personeel, impressie, FAQ, contact).
+- **Foto's:** `src/assets/fotos/` (originelen van de oude site), galerij in `src/assets/fotos/impressie/` (volgorde = bestandsnaam).
+- **Klantgegevens, beschikbaarheid en regio's:** `src/site.config.ts`.
+- **Formulier:** via de mailbox info@stijnsuy.be (MXroute, everest.mxrouting.net). Secret `SMTP_PASSWORD` + `TURNSTILE_SECRET_KEY` op de Worker.
+- **Oude adressen** (cookiebeleid, privacy-pdf's) worden doorverwezen in `public/_redirects`.
+
+---
+
+## Over de starter
 
 Technisch fundament voor statische klantsites op Cloudflare. Dit is **geen kant-en-klare site**: zoals bij de Bricks blueprint zitten hier alleen header, footer, enkele standaardsecties en de techniek in. De homepage en de andere pagina's bouwen we per klant zelf.
 

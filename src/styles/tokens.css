@@ -8,26 +8,29 @@
  */
 
 :root {
-  /* Kleuren */
-  --color-primary: #1f3a5f;
+  /* Kleuren (groen uit het logo van Stijn Suy) */
+  --color-primary: #168916;          /* donkergroen: links en tekst op wit (leesbaar) */
   --color-primary-contrast: #ffffff;
-  --color-accent: #e07a3f;
-  --color-accent-contrast: #ffffff;
+  --color-accent: #26c100;           /* fel groen uit het logo: knoppen, lijnen, accenten */
+  --color-accent-contrast: #000000;  /* zwart op groen, zoals op de oude site */
+  --color-accent-soft: rgb(36 194 0 / 0.17);
+  --color-dark: #111511;
   --color-text: #1b1b1b;
-  --color-text-muted: #5c5c5c;
+  --color-text-muted: #555b55;
   --color-bg: #ffffff;
-  --color-bg-alt: #f4f2ee;
-  --color-border: #e2ded6;
-  --color-success: #2e7d4f;
+  --color-bg-alt: #f5f5f5;
+  --color-border: #e2e4e2;
+  --color-success: #168916;
   --color-error: #b3261e;
+  --color-overlay: rgb(0 0 0 / 0.45);
+  --color-line-on-dark: rgb(255 255 255 / 0.12);
 
-  /* Lettertypes */
+  /* Lettertypes: Poppins voor titels, Roboto voor tekst (zoals de oude site) */
   --font-body: var(--font-brand-body);
-  /* Apart koplettertype? Voeg een tweede font toe met cssVariable '--font-brand-heading' en gebruik die hier. */
-  --font-heading: var(--font-body);
+  --font-heading: var(--font-brand-heading);
   --font-weight-heading: 700;
-  --line-height-body: 1.6;
-  --line-height-heading: 1.15;
+  --line-height-body: 1.65;
+  --line-height-heading: 1.2;
 
   /* Typografische schaal (vloeiend tussen mobiel en desktop) */
   --text-s: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
@@ -49,7 +52,7 @@
   --radius-s: 4px;
   --radius-m: 8px;
   --radius-l: 16px;
-  --radius-button: var(--radius-m);
+  --radius-button: 999px;          /* ronde knoppen, zoals op de oude site */
   --shadow-s: 0 1px 3px rgb(0 0 0 / 0.08);
   --shadow-m: 0 8px 24px rgb(0 0 0 / 0.08);
 
@@ -57,5 +60,5 @@
   --container-width: 1200px;
   --container-narrow: 760px;
   --gutter: clamp(1rem, 0.6rem + 2vw, 2rem);
-  --header-height: 76px;
+  --header-height: 80px;
 }

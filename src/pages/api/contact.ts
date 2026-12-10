@@ -37,7 +37,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   // Verzendlimiet: zie "ratelimits" in wrangler.jsonc
   if (vars.CONTACT_LIMITER && ip) {
     const { success } = await vars.CONTACT_LIMITER.limit({ key: ip });
-    if (!success) return fail('Je hebt net al een bericht verstuurd. Probeer het binnen een minuut opnieuw.', 429);
+    if (!success) return fail('U hebt net al een bericht verstuurd. Probeer het binnen een minuut opnieuw.', 429);
   }
 
   // Alleen formulieren vanaf de eigen site aanvaarden
@@ -58,7 +58,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const page = get('page').slice(0, 200);
 
   if (!name || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    return fail('Vul je naam, een geldig e-mailadres en je bericht in.');
+    return fail('Vul uw naam, een geldig e-mailadres en uw bericht in.');
   }
   if (get('privacy') !== 'ja') return fail('Gelieve akkoord te gaan met de privacyverklaring.');
 
@@ -104,7 +104,7 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   } catch (err) {
     console.error('Mailfout', site.form.provider, err);
     if (err instanceof MailConfigError) return fail('Het formulier is nog niet volledig ingesteld.', 500);
-    return fail('Je bericht kon niet verzonden worden.', 502);
+    return fail('Uw bericht kon niet verzonden worden.', 502);
   }
 
   return ok();
