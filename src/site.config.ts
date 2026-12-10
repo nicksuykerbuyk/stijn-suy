@@ -79,7 +79,7 @@ export const site = {
      * Turnstile site key (publiek). Dit is de testsleutel van Cloudflare,
      * die altijd slaagt: vervangen door de echte sleutel per site.
      */
-    turnstileSiteKey: '1x00000000000000000000AA',
+    turnstileSiteKey: '0x4AAAAAAGpSvEL_2MataNc-',
   },
 
   /**
