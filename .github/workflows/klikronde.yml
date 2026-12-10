@@ -29,14 +29,18 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      # Nog geen adres in site.config.ts (nieuwe repo)? Dan zet dit KLIKRONDE_SKIP=1 en slaan we de rest over.
       - name: Wachten tot de nieuwe versie online staat
         run: node scripts/wait-for-deploy.mjs
         env:
           KLIKRONDE_URL: ${{ inputs.url }}
           EXPECTED_SHA: ${{ github.event_name == 'push' && github.sha || '' }}
+      - run: npm ci
+        if: env.KLIKRONDE_SKIP != '1'
+      - run: npx playwright install --with-deps chromium
+        if: env.KLIKRONDE_SKIP != '1'
       - name: Klikronde (desktop + gsm)
+        if: env.KLIKRONDE_SKIP != '1'
         run: npx playwright test
       - uses: actions/upload-artifact@v4
         if: failure()

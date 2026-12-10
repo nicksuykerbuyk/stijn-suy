@@ -2,6 +2,8 @@
  * Voor de klikronde op GitHub: bepaalt welk adres getest wordt en wacht tot
  * Cloudflare de nieuwe versie online heeft (herkenbaar aan /build.txt).
  * Schrijft KLIKRONDE_URL en KLIKRONDE_LIVE naar $GITHUB_ENV.
+ * Nog geen adres (nieuwe repo: url is example.be en previewUrl is leeg)? Dan
+ * schrijft het KLIKRONDE_SKIP=1 en wordt de klikronde overgeslagen, zonder foutmail.
  */
 import { readFile, appendFile } from 'node:fs/promises';
 import { execSync } from 'node:child_process';
@@ -13,8 +15,9 @@ const url = (process.env.KLIKRONDE_URL || (live ? pick('url') : pick('previewUrl
 const sha = process.env.EXPECTED_SHA;
 
 if (!url || /example\.be/.test(url)) {
-  console.log('Geen adres om te testen (nog niet live en geen previewUrl in site.config.ts).');
-  process.exit(1);
+  console.log('::notice::Klikronde overgeslagen: nog geen adres om te testen (vul previewUrl of url in site.config.ts in).');
+  if (process.env.GITHUB_ENV) await appendFile(process.env.GITHUB_ENV, 'KLIKRONDE_SKIP=1\n');
+  process.exit(0);
 }
 if (process.env.GITHUB_ENV) {
   await appendFile(process.env.GITHUB_ENV, `KLIKRONDE_URL=${url}\nKLIKRONDE_LIVE=${live && !process.env.KLIKRONDE_URL ? 1 : 0}\n`);
