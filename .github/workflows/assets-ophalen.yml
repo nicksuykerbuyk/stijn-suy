@@ -1,0 +1,31 @@
+# Tijdelijk: haalt de originele foto's en bestanden van de oude WordPress-site op. Wordt na de overzet verwijderd.
+name: Oude bestanden ophalen
+on:
+  push:
+    branches: [assets-ophalen]
+permissions:
+  contents: write
+jobs:
+  ophalen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Downloaden
+        run: |
+          mkdir -p oud/uploads oud/html
+          curl -sSL -A "Mozilla/5.0 BillieBranding-overzet" -o oud/html/home.html https://stijnsuy.be/ || true
+          curl -sSL -A "Mozilla/5.0 BillieBranding-overzet" -o oud/html/cookiebeleid.html https://stijnsuy.be/cookiebeleid-eu/ || true
+          while read -r url; do
+            [ -z "$url" ] && continue
+            path="oud/uploads/${url#*wp-content/uploads/}"
+            mkdir -p "$(dirname "$path")"
+            curl -sSL -f -A "Mozilla/5.0 BillieBranding-overzet" -o "$path" "$url" || echo "MISLUKT $url" >> oud/fouten.txt
+          done < scripts/oude-bestanden.txt
+          ls -laR oud | head -100
+      - name: Committen
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add oud
+          git commit -m "Oude bestanden opgehaald" || echo "niets nieuw"
+          git push
