@@ -18,7 +18,7 @@ const updated = new Date(privacy.updated).toLocaleDateString('nl-BE', { day: 'nu
 const processors = [
   {
     name: 'Cloudflare, Inc.',
-    purpose: 'hosting van de website, beveiliging en spambescherming van het contactformulier (Cloudflare Turnstile)',
+    purpose: 'hosting van de website, beveiliging, anonieme bezoekersstatistieken zonder cookies (Cloudflare Web Analytics) en spambescherming van het contactformulier (Cloudflare Turnstile)',
     url: 'https://www.cloudflare.com/privacypolicy/',
   },
   ...(form.provider === 'brevo'
@@ -66,6 +66,12 @@ const processors = [
       <p>
         Bij elk bezoek verwerkt onze hostingprovider technische gegevens, zoals je IP-adres en het type browser,
         om de website te kunnen tonen en te beveiligen (gerechtvaardigd belang).
+      </p>
+      <h3>Bezoekersstatistieken</h3>
+      <p>
+        Om te zien hoe de website gebruikt wordt (bv. welke pagina's bezocht worden), gebruiken we Cloudflare Web Analytics.
+        Dat werkt zonder cookies en zonder je browser te herkennen: we zien alleen samengevoegde, anonieme cijfers
+        (gerechtvaardigd belang).
       </p>
 
       <h2>Cookies</h2>
